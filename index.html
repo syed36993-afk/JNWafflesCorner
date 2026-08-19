@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#160b08">
+<meta name="description" content="JN Waffle Corner — One Bite, Pure Delight. Fresh loaded waffles in Hyderabad.">
+<title>JN Waffle Corner — One Bite, Pure Delight</title>
+
+<style>
+:root{
+  --bg:#100806;
+  --bg2:#1b0d09;
+  --card:#24130e;
+  --cream:#fff5e9;
+  --gold:#f2b84b;
+  --gold2:#ffd77d;
+  --orange:#c96d25;
+  --white:#fff;
+  --muted:#c8b6a8;
+  --line:rgba(255,255,255,.1);
+  --shadow:0 25px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+.container{width:min(1180px,92%);margin:auto}
+
+/* NAV */
+.nav{
+  position:fixed;
+  z-index:1000;
+  top:0;left:0;right:0;
+  padding:17px 0;
+  background:rgba(16,8,6,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  width:min(1240px,92%);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-family:Georgia,serif;
+  font-size:1.25rem;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+.logo span{color:var(--gold)}
+.nav-links{
+  display:flex;
+  gap:28px;
+  list-style:none;
+  color:#ddd;
+  font-size:.9rem;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.cart-btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:white;
+  padding:10px 15px;
+  border-radius:999px;
+}
+.cart-count{
+  background:var(--gold);
+  color:#241005;
+  padding:2px 7px;
+  border-radius:20px;
+  font-size:.72rem;
+  font-weight:900;
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  padding:145px 0 80px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 72% 43%,rgba(221,116,29,.2),transparent 29%),
+    radial-gradient(circle at 15% 65%,rgba(242,184,75,.08),transparent 30%),
+    linear-gradient(135deg,#100806,#28130d 65%,#100806);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+.badge{
+  display:inline-flex;
+  border:1px solid rgba(242,184,75,.4);
+  background:rgba(242,184,75,.08);
+  color:var(--gold2);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(4rem,8vw,7rem);
+  line-height:.83;
+  letter-spacing:-.06em;
+}
+.hero h1 span{
+  display:block;
+  color:var(--gold);
+  font-style:italic;
+}
+.hero-copy{
+  color:var(--muted);
+  max-width:590px;
+  line-height:1.8;
+  font-size:1.06rem;
+  margin:28px 0;
+}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  border:0;
+  border-radius:999px;
+  padding:14px 23px;
+  font-weight:850;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{
+  background:var(--gold);
+  color:#241005;
+  box-shadow:0 12px 35px rgba(242,184,75,.2);
+}
+.secondary{
+  background:transparent;
+  border:1px solid var(--line);
+  color:white;
+}
+.secondary:hover{border-color:var(--gold);color:var(--gold2)}
+
+.hero-art{
+  min-height:550px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.orbit{
+  position:absolute;
+  width:470px;height:470px;
+  border:1px solid rgba(242,184,75,.16);
+  border-radius:50%;
+}
+.plate{
+  width:420px;height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0 48%,#ddd 49% 53%,#94745a 54% 56%,#f5eee6 57%);
+  box-shadow:0 35px 80px rgba(0,0,0,.5);
+  display:grid;
+  place-items:center;
+  transform:rotate(-8deg);
+}
+.waffle{
+  width:270px;height:270px;
+  border-radius:28px;
+  transform:rotate(6deg);
+  background:
+    linear-gradient(45deg,transparent 42%,rgba(91,40,12,.55) 43% 57%,transparent 58%),
+    linear-gradient(-45deg,transparent 42%,rgba(91,40,12,.55) 43% 57%,transparent 58%),
+    linear-gradient(135deg,#b96b28,#f0b95d);
+  background-size:45px 45px;
+  box-shadow:inset 0 0 35px rgba(71,30,5,.5),0 20px 40px rgba(0,0,0,.35);
+  position:relative;
+}
+.drip{
+  position:absolute;
+  width:145px;height:45px;
+  background:#40170b;
+  border-radius:50%;
+  left:65px;top:55px;
+  box-shadow:
+    -35px 38px 0 #54200e,
+    38px 48px 0 #361208;
+}
+.hero-note{
+  position:absolute;
+  bottom:35px;
+  left:20px;
+  padding:15px 18px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.hero-note b{display:block;color:var(--gold2);font-size:1.15rem}
+.hero-note small{color:#ddd}
+
+/* MARQUEE */
+.marquee{
+  overflow:hidden;
+  white-space:nowrap;
+  padding:17px 0;
+  background:var(--gold);
+  color:#241005;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+.marquee-track{
+  display:inline-block;
+  animation:scroll 24s linear infinite;
+}
+@keyframes scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* GENERAL */
+section{padding:100px 0}
+.section-top{margin-bottom:48px}
+.kicker{
+  color:var(--gold);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.section-title{
+  font-family:Georgia,serif;
+  font-size:clamp(2.5rem,5vw,4.6rem);
+  line-height:.95;
+  margin:12px 0 15px;
+}
+.section-desc{
+  color:var(--muted);
+  line-height:1.75;
+  max-width:650px;
+}
+
+/* MENU */
+.menu-section{background:var(--cream);color:#25130c}
+.menu-section .section-desc{color:#755d4f}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:30px;
+}
+.filter{
+  border:1px solid #dbc6b4;
+  background:white;
+  color:#553c30;
+  padding:10px 17px;
+  border-radius:999px;
+  font-weight:750;
+}
+.filter.active,.filter:hover{
+  background:#25130c;
+  color:white;
+  border-color:#25130c;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.product{
+  background:white;
+  border:1px solid #ead8c8;
+  border-radius:25px;
+  overflow:hidden;
+  transition:.3s;
+}
+.product:hover{
+  transform:translateY(-7px);
+  box-shadow:0 25px 45px rgba(58,29,12,.13);
+}
+.product-img{
+  height:245px;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(244,181,75,.3),transparent 45%),
+    linear-gradient(135deg,#f7e8d7,#ead3bd);
+  overflow:hidden;
+}
+.food{
+  width:170px;height:130px;
+  border-radius:22px;
+  transform:rotate(-8deg);
+  background:
+    linear-gradient(45deg,transparent 42%,#713817 43% 57%,transparent 58%),
+    linear-gradient(-45deg,transparent 42%,#713817 43% 57%,transparent 58%),
+    linear-gradient(135deg,#bc702d,#efb75b);
+  background-size:32px 32px;
+  box-shadow:0 18px 28px rgba(69,31,8,.3);
+}
+.food.pop{border-radius:20px 20px 10px 10px;transform:rotate(-5deg)}
+.food.pizza{width:210px;height:210px;border-radius:50%}
+.product-body{padding:22px}
+.product h3{
+  font-family:Georgia,serif;
+  font-size:1.45rem;
+  margin-bottom:8px;
+}
+.product p{
+  color:#80695b;
+  line-height:1.55;
+  font-size:.9rem;
+  min-height:55px;
+}
+.product-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:18px;
+}
+.price{font-weight:950;font-size:1.1rem}
+.add{
+  border:0;
+  background:#25130c;
+  color:white;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:850;
+}
+.add:hover{background:var(--orange)}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.feature{
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(145deg,#24120d,#180b08);
+}
+.feature-icon{
+  width:50px;height:50px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:rgba(242,184,75,.1);
+  color:var(--gold);
+  font-size:1.4rem;
+  margin-bottom:20px;
+}
+.feature h3{font-family:Georgia,serif;font-size:1.6rem;margin-bottom:10px}
+.feature p{color:var(--muted);line-height:1.65}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.gallery-item{
+  height:270px;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(135deg,#44200f,#c4772d);
+  cursor:pointer;
+}
+.gallery-item:nth-child(2){background:linear-gradient(135deg,#24110c,#edb44f)}
+.gallery-item:nth-child(3){background:linear-gradient(135deg,#5a250d,#bd6324)}
+.gallery-item:nth-child(4){background:linear-gradient(135deg,#2c120b,#e8a84b)}
+.gallery-item:nth-child(5){background:linear-gradient(135deg,#7b3515,#f2c071)}
+.gallery-item:nth-child(6){background:linear-gradient(135deg,#35150d,#c86b2b)}
+.gallery-food{
+  position:absolute;
+  width:170px;height:120px;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  border-radius:25px;
+  background:
+    linear-gradient(45deg,transparent 42%,rgba(76,30,8,.6) 43% 57%,transparent 58%),
+    linear-gradient(-45deg,transparent 42%,rgba(76,30,8,.6) 43% 57%,transparent 58%),
+    #df9b43;
+  background-size:35px 35px;
+  box-shadow:0 25px 40px rgba(0,0,0,.35);
+}
+.gallery-item span{
+  position:absolute;
+  left:18px;bottom:16px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(8px);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:.8rem;
+}
+
+/* BUILDER */
+.builder-section{
+  background:linear-gradient(135deg,#2b140d,#140806);
+}
+.builder{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+}
+.builder-panel,.total-panel{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:28px;
+}
+.builder-group{margin-bottom:30px}
+.builder-group h3{
+  font-family:Georgia,serif;
+  font-size:1.5rem;
+  margin-bottom:15px;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.option{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  color:white;
+  padding:14px;
+  border-radius:15px;
+  text-align:left;
+  transition:.2s;
+}
+.option:hover,.option.selected{
+  border-color:var(--gold);
+  background:rgba(242,184,75,.1);
+}
+.option b{display:block}
+.option small{color:#a99588}
+.total-panel{
+  height:max-content;
+  position:sticky;
+  top:100px;
+}
+.total-panel h2{
+  font-family:Georgia,serif;
+  font-size:2rem;
+  margin-bottom:20px;
+}
+.total{
+  font-size:3rem;
+  color:var(--gold2);
+  font-weight:950;
+  margin:25px 0;
+}
+.selection{
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.quote{
+  padding:28px;
+  background:#1d0d09;
+  border:1px solid var(--line);
+  border-radius:24px;
+}
+.stars{color:var(--gold);letter-spacing:3px}
+.quote p{
+  color:#ddd;
+  line-height:1.75;
+  margin:17px 0;
+}
+.quote b{color:var(--gold2)}
+.quote small{display:block;color:#8f7d72;margin-top:4px}
+
+/* LOCATION */
+.location{
+  background:var(--cream);
+  color:#25130c;
+}
+.location-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.info-card{
+  padding:35px;
+  border-radius:28px;
+  background:#f0dfce;
+}
+.info-card h3{
+  font-family:Georgia,serif;
+  font-size:2.1rem;
+  margin-bottom:18px;
+}
+.info-row{
+  display:flex;
+  gap:14px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(45,20,10,.1);
+}
+.info-row strong{display:block;margin-bottom:4px}
+.info-row span{color:#755c4e;line-height:1.5}
+.map{
+  min-height:430px;
+  border-radius:28px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:
+    repeating-linear-gradient(45deg,#cdbbab 0 15px,#d9c9ba 15px 30px);
+}
+.pin{
+  width:75px;height:75px;
+  border-radius:50% 50% 50% 0;
+  background:var(--gold);
+  transform:rotate(-45deg);
+  display:grid;
+  place-items:center;
+  box-shadow:0 20px 35px rgba(0,0,0,.25);
+}
+.pin span{transform:rotate(45deg);font-size:1.7rem}
+
+/* CTA */
+.cta{
+  text-align:center;
+  padding:110px 0;
+  background:
+    radial-gradient(circle,rgba(242,184,75,.16),transparent 42%),
+    #100806;
+}
+.cta h2{
+  font-family:Georgia,serif;
+  font-size:clamp(3rem,7vw,6rem);
+  line-height:.9;
+}
+.cta h2 span{color:var(--gold);font-style:italic}
+.cta p{
+  color:var(--muted);
+  max-width:580px;
+  margin:25px auto 30px;
+  line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+  padding:35px 0;
+  border-top:1px solid var(--line);
+  background:#0a0504;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  color:#958279;
+  font-size:.85rem;
+}
+.footer-inner strong{color:var(--gold)}
+
+/* CART */
+.cart-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:2000;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart{
+  position:absolute;
+  right:0;top:0;
+  height:100%;
+  width:min(430px,92%);
+  background:#fff7ed;
+  color:#24130c;
+  padding:25px;
+  transform:translateX(100%);
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+.cart-overlay.open .cart{transform:translateX(0)}
+.cart-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ead9c9;
+  padding-bottom:18px;
+}
+.cart-head h2{font-family:Georgia,serif}
+.close{
+  border:0;
+  background:#eadaca;
+  width:38px;height:38px;
+  border-radius:50%;
+}
+.cart-items{
+  flex:1;
+  overflow:auto;
+  padding:20px 0;
+}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #ead9c9;
+}
+.cart-item small{color:#80685a}
+.remove{
+  border:0;
+  background:none;
+  color:#b54c29;
+  font-size:.8rem;
+}
+.cart-total{
+  padding-top:20px;
+  border-top:1px solid #ead9c9;
+}
+.cart-total-row{
+  display:flex;
+  justify-content:space-between;
+  font-weight:900;
+  font-size:1.3rem;
+  margin-bottom:18px;
+}
+.checkout{
+  width:100%;
+  border:0;
+  padding:15px;
+  border-radius:999px;
+  background:#24130c;
+  color:white;
+  font-weight:900;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translate(-50%,30px);
+  opacity:0;
+  pointer-events:none;
+  background:#fff;
+  color:#24130c;
+  padding:13px 20px;
+  border-radius:999px;
+  box-shadow:var(--shadow);
+  z-index:3000;
+  transition:.3s;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:2500;
+  display:none;
+  place-items:center;
+  padding:25px;
+}
+.lightbox.open{display:grid}
+.lightbox-content{
+  width:min(650px,95%);
+  height:450px;
+  border-radius:28px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  background:linear-gradient(135deg,#401b0d,#e5a84d);
+}
+.lightbox-food{
+  width:300px;height:210px;
+  border-radius:35px;
+  background:
+    linear-gradient(45deg,transparent 42%,#672b0e 43% 57%,transparent 58%),
+    linear-gradient(-45deg,transparent 42%,#672b0e 43% 57%,transparent 58%),
+    #df9941;
+  background-size:50px 50px;
+  transform:rotate(-7deg);
+  box-shadow:0 35px 60px rgba(0,0,0,.4);
+}
+.light-close{
+  position:absolute;
+  right:18px;top:18px;
+  width:40px;height:40px;
+  border:0;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  color:white;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:block;border:1px solid var(--line);background:transparent;color:white;border-radius:50%;width:40px;height:40px}
+  .nav-links.mobile{
+    position:absolute;
+    top:70px;left:4%;right:4%;
+    display:flex;
+    flex-direction:column;
+    background:#1b0d09;
+    padding:20px;
+    border-radius:20px;
+    border:1px solid var(--line);
+  }
+  .hero{padding-top:125px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{min-height:420px}
+  .plate{width:320px;height:320px}
+  .waffle{width:205px;height:205px}
+  .orbit{width:350px;height:350px}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .features,.testimonials{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .builder,.location-grid{grid-template-columns:1fr}
+  .total-panel{position:relative;top:auto}
+}
+@media(max-width:600px){
+  section{padding:75px 0}
+  .menu-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .gallery-item{height:230px}
+  .options{grid-template-columns:1fr}
+  .hero h1{font-size:4.2rem}
+  .hero-art{min-height:350px}
+  .plate{width:280px;height:280px}
+  .waffle{width:180px;height:180px}
+  .orbit{width:310px;height:310px}
+  .hero-note{left:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home">JN <span>WAFFLE</span> CORNER</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" onclick="toggleNav()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="badge">✦ FRESH WAFFLES • HYDERABAD ✦</div>
+
+      <h1>
+        JN WAFFLE
+        <span>CORNER</span>
+      </h1>
+
+      <p class="hero-copy">
+        Where Every Bite Feels Like a Celebration.
+        Freshly made waffles loaded with rich chocolate,
+        creamy sauces and irresistible toppings.
+      </p>
+
+      <div class="buttons">
+        <a href="#menu" class="btn primary">Explore Menu →</a>
+        <button class="btn secondary" onclick="scrollToBuilder()">Build Your Waffle</button>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="orbit"></div>
+
+      <div class="plate">
+        <div class="waffle">
+          <div class="drip"></div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <b>One Bite, Pure Delight ✦</b>
+        <small>Freshly made for you</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    ONE BITE, PURE DELIGHT ✦ FRESH WAFFLES ✦ HYDERABAD ✦
+    ONE BITE, PURE DELIGHT ✦ FRESH WAFFLES ✦ HYDERABAD ✦
+    ONE BITE, PURE DELIGHT ✦ FRESH WAFFLES ✦ HYDERABAD ✦
+    ONE BITE, PURE DELIGHT ✦ FRESH WAFFLES ✦ HYDERABAD ✦
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">Our Signature Waffles</div>
+      <h2 class="section-title">Made fresh.<br>Loaded with love.</h2>
+      <p class="section-desc">
+        Choose your favorite from our chocolate creations,
+        waffle pops, specials and giant waffle pizzas.
+      </p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="chocolate">Chocolate</button>
+      <button class="filter" data-filter="pop">Waffle Pops</button>
+      <button class="filter" data-filter="special">Specials</button>
+      <button class="filter" data-filter="pizza">Waffle Pizza</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">More Than Just A Waffle</div>
+      <h2 class="section-title">Dessert made<br>for memories.</h2>
+      <p class="section-desc">
+        At JN Waffle Corner, every waffle is freshly prepared and
+        loaded with delicious toppings. From rich chocolate creations
+        to colorful celebration waffles, we make every bite unforgettable.
+      </p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <h3>Freshly Made</h3>
+        <p>Prepared fresh for every order.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">◆</div>
+        <h3>Premium Toppings</h3>
+        <p>Loaded with delicious chocolate, sauces and toppings.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♥</div>
+        <h3>Made With Love</h3>
+        <p>Created to make your dessert moments special.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">Gallery</div>
+      <h2 class="section-title">Desserts worth sharing.</h2>
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item" onclick="openLightbox('Choco Waffle Pop')">
+        <div class="gallery-food"></div>
+        <span>Choco Waffle Pop</span>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('Waffle Pizza')">
+        <div class="gallery-food"></div>
+        <span>Waffle Pizza</span>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('Candy Choco Waffle')">
+        <div class="gallery-food"></div>
+        <span>Candy Choco Waffle</span>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('Belgian Waffle')">
+        <div class="gallery-food"></div>
+        <span>Belgian Waffle</span>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('Strawberry Cream')">
+        <div class="gallery-food"></div>
+        <span>Strawberry Cream</span>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('Caramel Crunch')">
+        <div class="gallery-food"></div>
+        <span>Caramel Crunch</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="builder-section" id="builder">
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">Interactive</div>
+      <h2 class="section-title">Build your waffle.</h2>
+      <p class="section-desc">
+        Pick your base, sauce, toppings and extras.
+        Create your perfect dessert.
+      </p>
+    </div>
+
+    <div class="builder">
+
+      <div class="builder-panel">
+
+        <div class="builder-group">
+          <h3>Base</h3>
+          <div class="options">
+            <button class="option selected" data-price="99" data-name="Classic Waffle">
+              <b>Classic Waffle</b><small>+₹99</small>
+            </button>
+
+            <button class="option" data-price="119" data-name="Chocolate Waffle">
+              <b>Chocolate Waffle</b><small>+₹119</small>
+            </button>
+
+            <button class="option" data-price="139" data-name="Belgian Waffle">
+              <b>Belgian Waffle</b><small>+₹139</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="builder-group">
+          <h3>Sauce</h3>
+          <div class="options">
+            <button class="option" data-price="20" data-name="Milk Chocolate">
+              <b>Milk Chocolate</b><small>+₹20</small>
+            </button>
+
+            <button class="option" data-price="25" data-name="Dark Chocolate">
+              <b>Dark Chocolate</b><small>+₹25</small>
+            </button>
+
+            <button class="option" data-price="25" data-name="White Chocolate">
+              <b>White Chocolate</b><small>+₹25</small>
+            </button>
+
+            <button class="option" data-price="20" data-name="Caramel">
+              <b>Caramel</b><small>+₹20</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="builder-group">
+          <h3>Toppings</h3>
+          <div class="options">
+            <button class="option multi" data-price="15" data-name="Chocolate Chips">
+              <b>Chocolate Chips</b><small>+₹15</small>
+            </button>
+
+            <button class="option multi" data-price="15" data-name="White Chocolate Chips">
+              <b>White Choco Chips</b><small>+₹15</small>
+            </button>
+
+            <button class="option multi" data-price="10" data-name="Sprinkles">
+              <b>Sprinkles</b><small>+₹10</small>
+            </button>
+
+            <button class="option multi" data-price="20" data-name="Candy">
+              <b>Candy</b><small>+₹20</small>
+            </button>
+
+            <button class="option multi" data-price="25" data-name="Nuts">
+              <b>Nuts</b><small>+₹25</small>
+            </button>
+
+            <button class="option multi" data-price="20" data-name="Cookie Crumbs">
+              <b>Cookie Crumbs</b><small>+₹20</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="builder-group">
+          <h3>Extras</h3>
+          <div class="options">
+            <button class="option multi" data-price="30" data-name="Extra Chocolate">
+              <b>Extra Chocolate</b><small>+₹30</small>
+            </button>
+
+            <button class="option multi" data-price="20" data-name="Extra Sauce">
+              <b>Extra Sauce</b><small>+₹20</small>
+            </button>
+
+            <button class="option multi" data-price="49" data-name="Ice Cream">
+              <b>Ice Cream</b><small>+₹49</small>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="total-panel">
+        <h2>Your Creation</h2>
+        <div class="selection" id="selection">
+          Classic Waffle
+        </div>
+
+        <div class="total" id="builderTotal">₹99</div>
+
+        <button class="btn primary" style="width:100%" onclick="addBuilderToCart()">
+          Add to Cart +
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">Loved Across Hyderabad</div>
+      <h2 class="section-title">One Bite,<br>Pure Delight.</h2>
+    </div>
+
+    <div class="testimonials">
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “Took one bite and forgot the whole world.
+          One bite, pure delight.”
+        </p>
+        <b>Ayesha K.</b>
+        <small>Charminar, Hyderabad</small>
+      </div>
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “The molten chocolate experience is worth
+          every minute in traffic.”
+        </p>
+        <b>Rahul V.</b>
+        <small>Banjara Hills, Hyderabad</small>
+      </div>
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “Our Edi Bazaar evenings end here every weekend.
+          The caramel crunch is dangerously good.”
+        </p>
+        <b>Sana M.</b>
+        <small>Edi Bazaar, Hyderabad</small>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Craving something<br><span>sweet?</span></h2>
+    <p>
+      Get your favorite loaded waffle today.
+      Build your own creation or choose from our signature menu.
+    </p>
+    <a href="#menu" class="btn primary">Order Now →</a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="container">
+
+    <div class="section-top">
+      <div class="kicker">Visit JN Waffle Corner</div>
+      <h2 class="section-title">Find your way<br>to happiness.</h2>
+    </div>
+
+    <div class="location-grid">
+
+      <div class="info-card">
+
+        <h3>JN Waffle Corner</h3>
+
+        <div class="info-row">
+          <div>📍</div>
+          <div>
+            <strong>Location</strong>
+            <span>
+              Zohra Bee Colony, Edi Bazaar,<br>
+              Hyderabad, Telangana 500023
+            </span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div>📌</div>
+          <div>
+            <strong>Plus Code</strong>
+            <span>9F2V+8V Hyderabad, Telangana</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div>☎</div>
+          <div>
+            <strong>Phone</strong>
+            <span>+91 98765 43210</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div>◎</div>
+          <div>
+            <strong>Instagram</strong>
+            <span>@jnwafflecorner</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div>◷</div>
+          <div>
+            <strong>Opening Hours</strong>
+            <span>10 AM – 11 PM daily</span>
+          </div>
+        </div>
+
+        <div class="buttons" style="margin-top:25px">
+          <a
+            class="btn primary"
+            target="_blank"
+            href="https://www.google.com/maps/search/?api=1&query=JN+Waffle+Corner+Edi+Bazaar+Hyderabad"
+          >Get Directions</a>
+
+          <a class="btn secondary" style="color:#25130c;border-color:#bba795"
+             href="tel:+919876543210">
+            Call Now
+          </a>
+        </div>
+
+      </div>
+
+      <div class="map">
+        <div>
+          <div class="pin"><span>📍</span></div>
+          <h3 style="margin-top:25px">Edi Bazaar</h3>
+          <p style="color:#725b4d;margin-top:6px">Hyderabad, Telangana</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div>
+      © 2026 <strong>JN Waffle Corner</strong>. All Rights Reserved.
+    </div>
+    <div>Sweet moments. One waffle at a time.</div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="outsideCart(event)">
+  <aside class="cart">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p style="color:#80685a;text-align:center;padding:40px 0">
+        Your cart is empty.
+      </p>
+    </div>
+
+    <div class="cart-total">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+
+      <button class="checkout" onclick="checkout()">
+        Order Now
+      </button>
+    </div>
+  </aside>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content">
+    <button class="light-close" onclick="closeLightbox()">×</button>
+    <div>
+      <div class="lightbox-food"></div>
+      <h2 id="lightboxTitle" style="text-align:center;margin-top:25px">
+        Waffle
+      </h2>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Added to cart ✓</div>
+
+<script>
+/* PRODUCTS */
+const products = [
+  {
+    name:"Choco Dream",
+    price:149,
+    category:"chocolate",
+    description:"Belgian waffle loaded with silky chocolate sauce and white chocolate drizzle.",
+    style:""
+  },
+  {
+    name:"Choco Chip Crunch",
+    price:169,
+    category:"chocolate",
+    description:"Rich chocolate waffle topped with crunchy chocolate chips and creamy drizzle.",
+    style:""
+  },
+  {
+    name:"Waffle Pop",
+    price:129,
+    category:"pop",
+    description:"Chocolate-covered waffle on a stick with colorful sprinkles.",
+    style:"pop"
+  },
+  {
+    name:"Candy Choco Waffle",
+    price:199,
+    category:"special",
+    description:"Loaded waffle topped with chocolate, white chocolate, candy and crunchy toppings.",
+    style:""
+  },
+  {
+    name:"Waffle Pizza",
+    price:249,
+    category:"pizza",
+    description:"A giant shareable waffle loaded with chocolate and premium toppings.",
+    style:"pizza"
+  },
+  {
+    name:"White Choco Delight",
+    price:159,
+    category:"chocolate",
+    description:"Golden waffle finished with creamy white chocolate sauce.",
+    style:""
+  }
+];
+
+let cart = [];
+
+function renderProducts(filter="all"){
+  const grid=document.getElementById("menuGrid");
+
+  const list=filter==="all"
+    ? products
+    : products.filter(p=>p.category===filter);
+
+  grid.innerHTML=list.map((p,i)=>`
+    <article class="product">
+      <div class="product-img">
+        <div class="food ${p.style}"></div>
+      </div>
+
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+
+        <div class="product-bottom">
+          <span class="price">₹${p.price}</span>
+          <button class="add" onclick="addToCart('${p.name}',${p.price})">
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+renderProducts();
+
+/* FILTERS */
+document.querySelectorAll(".filter").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+/* CART */
+function addToCart(name,price){
+  cart.push({name,price});
+  updateCart();
+  showToast(name+" added to cart ✓");
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent=cart.length;
+
+  const box=document.getElementById("cartItems");
+
+  if(!cart.length){
+    box.innerHTML=`
+      <p style="color:#80685a;text-align:center;padding:40px 0">
+        Your cart is empty.
+      </p>
+    `;
+  }else{
+    box.innerHTML=cart.map((item,index)=>`
+      <div class="cart-item">
+        <div>
+          <b>${item.name}</b>
+          <small>₹${item.price}</small>
+        </div>
+
+        <button class="remove" onclick="removeFromCart(${index})">
+          Remove
+        </button>
+      </div>
+    `).join("");
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.price,0);
+  document.getElementById("cartTotal").textContent="₹"+total;
+}
+
+function openCart(){
+  document.getElementById("cartOverlay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+
+function closeCart(){
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.body.style.overflow="";
+}
+
+function outsideCart(e){
+  if(e.target.id==="cartOverlay") closeCart();
+}
+
+/* BUILDER */
+let builderBase=99;
+let builderItems=[{name:"Classic Waffle",price:99}];
+
+document.querySelectorAll(".builder-group").forEach(group=>{
+  const buttons=group.querySelectorAll(".option");
+
+  buttons.forEach(button=>{
+    button.addEventListener("click",()=>{
+      if(button.classList.contains("multi")){
+        button.classList.toggle("selected");
+
+        const item={
+          name:button.dataset.name,
+          price:Number(button.dataset.price)
+        };
+
+        const exists=builderItems.find(x=>x.name===item.name);
+
+        if(exists){
+          builderItems=builderItems.filter(x=>x.name!==item.name);
+        }else{
+          builderItems.push(item);
+        }
+      }else{
+        buttons.forEach(x=>x.classList.remove("selected"));
+        button.classList.add("selected");
+
+        builderBase=Number(button.dataset.price);
+
+        builderItems=builderItems.filter(
+          x=>x.name==="Classic Waffle" ||
+             x.name==="Chocolate Waffle" ||
+             x.name==="Belgian Waffle"
+        );
+
+        builderItems=builderItems.filter(
+          x=>!["Classic Waffle","Chocolate Waffle","Belgian Waffle"].includes(x.name)
+        );
+
+        builderItems.unshift({
+          name:button.dataset.name,
+          price:builderBase
+        });
+      }
+
+      updateBuilder();
+    });
+  });
+});
+
+function updateBuilder(){
+  const total=builderItems.reduce((s,x)=>s+x.price,0);
+
+  document.getElementById("builderTotal").textContent="₹"+total;
+
+  document.getElementById("selection").innerHTML=
+    builderItems.map(x=>`<div>• ${x.name} — ₹${x.price}</div>`).join("");
+}
+
+function addBuilderToCart(){
+  const total=builderItems.reduce((s,x)=>s+x.price,0);
+  const name="Custom Waffle ("+
+    builderItems.map(x=>x.name).join(", ")+")";
+
+  addToCart(name,total);
+  openCart();
+}
+
+function scrollToBuilder(){
+  document.getElementById("builder").scrollIntoView({behavior:"smooth"});
+}
+
+/* TOAST */
+let toastTimer;
+
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },2200);
+}
+
+/* LIGHTBOX */
+function openLightbox(title){
+  document.getElementById("lightboxTitle").textContent=title;
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+
+function closeLightbox(e){
+  if(!e || e.target.id==="lightbox" || e.target.classList.contains("light-close")){
+    document.getElementById("lightbox").classList.remove("open");
+    document.body.style.overflow="";
+  }
+}
+
+/* MOBILE NAV */
+function toggleNav(){
+  document.getElementById("navLinks").classList.toggle("mobile");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("mobile");
+  });
+});
+
+/* CHECKOUT */
+function checkout(){
+  if(!cart.length){
+    showToast("Your cart is empty");
+    return;
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.price,0);
+
+  const message=
+    "Hello JN Waffle Corner!%0A%0A"+
+    "I would like to order:%0A"+
+    cart.map(x=>"• "+x.name+" — ₹"+x.price).join("%0A")+
+    "%0A%0ATotal: ₹"+total;
+
+  /*
+    Replace the number below with the restaurant's
+    real WhatsApp number before publishing.
+  */
+  window.open(
+    "https://wa.me/919876543210?text="+message,
+    "_blank"
+  );
+}
+
+/* ESC KEY */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closeCart();
+    document.getElementById("lightbox").classList.remove("open");
+    document.body.style.overflow="";
+  }
+});
+</script>
+
+</body>
+</html>
